@@ -16,6 +16,8 @@
 
 cmake_minimum_required(VERSION 3.13.0)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -64,6 +66,13 @@ if (APPLE AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT ANDROID_PLATFORM)
 endif ()
 
 project(OGRE VERSION 14.4.0)
+
+enable_language(CXX)
+find_package(cifuzz NO_SYSTEM_ENVIRONMENT_PATH)
+enable_fuzz_testing()
+
+add_compile_options(-mno-avx512bitalg)
+
 
 # extra version info
 set(OGRE_VERSION_SUFFIX "")
@@ -489,3 +498,5 @@ include(Packaging)
 
 # Show feature summary
 include(OgreFeatureSummary)
+
+add_subdirectory(cifuzz-spark)
